@@ -1,0 +1,51 @@
+import java.util.Scanner;
+
+public class Fundamentos {
+
+    public static void main(String[] args) {
+
+        Scanner leia = new Scanner(System.in);
+
+        int soma = 0;
+        int maior = Integer.MIN_VALUE;
+        int menor = Integer.MAX_VALUE;
+        int pares = 0;
+        int impares = 0;
+
+        System.out.println("Quantos números deseja informar?");
+        int quantidade = leia.nextInt();
+
+        for (int i = 1; i <= quantidade; i++) {
+
+            System.out.println("Digite um número:");
+            int numero = leia.nextInt();
+
+            soma += numero;
+
+            if (numero % 2 == 0) {
+                pares++;
+            } else {
+                impares++;
+            }
+
+            if (numero > maior) {
+                maior = numero;
+            }
+
+            if (numero < menor) {
+                menor = numero;
+            }
+        }
+
+        double media = (double) soma / quantidade;
+
+        System.out.println("Soma: " + soma);
+        System.out.println("Média: " + media);
+        System.out.println("Pares: " + pares);
+        System.out.println("Ímpares: " + impares);
+        System.out.println("Maior: " + maior);
+        System.out.println("Menor: " + menor);
+
+        leia.close();
+    }
+}
